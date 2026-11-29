@@ -52,8 +52,13 @@ app.get("/contact-form", (req, res) => {
 });
 
 app.get("/admin", requireLogin, async (req, res) => {
+  try {
   const [list] = await pool.query("SELECT * FROM contacts");
   res.render("admin", {list})
+  } catch (error) {
+    console.error("Database error: ", error) 
+    res.status(500).send("Database error occured");
+  }
 })
 
 app.get("/portfolio", (req, res) => {
