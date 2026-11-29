@@ -67,6 +67,10 @@ textarea {
   margin: 1.2rem 0;
 }
 
+#fifth-row input, #sixth-row input {
+  width: auto;
+}
+
 #sixth-row {
   display: none;
 
@@ -80,14 +84,6 @@ textarea {
   height: 100px;
 }
 
-button {
-  background-color: rgb(33, 188, 33);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 0.6rem 1rem;
-  cursor: pointer;
-}
 
 @media (max-width: 480px) {
   #first-row,

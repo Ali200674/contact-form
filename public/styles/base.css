@@ -1,0 +1,40 @@
+* {
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+h1,
+h2 {
+  color: var(--primary);
+}
+
+a:hover {
+  color: rgb(45, 21, 58);
+}
+
+a:focus {
+  text-decoration: underline;
+  outline: 3px solid purple;
+}
+
+button {
+  background-color: rgb(33, 188, 33);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    margin: .5rem 0;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.2rem;
+}

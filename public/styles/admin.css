@@ -1,11 +1,5 @@
-* {
-    font-family: sans-serif;
-    box-sizing: border-box;
-    text-align: center;
-}
-
 .user-info {
-    width: 500px;
+    width: 100%;
     margin: 0 auto;
 
     background-color: white;
@@ -20,4 +14,15 @@
 #main {
     display: grid;
     grid-template-columns: 1fr 1fr;
+
+    gap: 1rem;
+
+    @media (max-width: 480px) {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+h1 {
+    text-align: center;
 }

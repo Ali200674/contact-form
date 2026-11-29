@@ -5,7 +5,7 @@ body {
 #main {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    gap: 1rem;
     align-items: center;
     justify-items: center;
 
@@ -26,23 +26,22 @@ img {
 .project {
     background-color: white;
     padding: 1rem;
-    width: 80%;
+    width: 100%;
+
 }
 
 .project:last-child {
     grid-column: -1 / 1;
     width: 50%;
     margin: 0 auto;
+    
+    @media (max-width: 480px) {
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {
     h2 {
         text-align: center;
-    }
-}
-
-@median (min-width: 480px) {
-    .project:last-child {
-       
     }
 }
