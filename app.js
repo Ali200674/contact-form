@@ -12,6 +12,9 @@ const pool = mysql2.createPool({
   port: process.env.DB_PORT
 }).promise();
 
+// Valid meet options
+const options = ["Conference", "Linkedin", "Referral", "other"]
+
 // Make object
 const app = express();
 
@@ -29,7 +32,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/contact-form", (req, res) => {
-  res.render("contactpage");
+  res.render("contactpage", {errors: [], contact: {}});
 });
 
 app.get("/admin", async (req, res) => {
@@ -43,6 +46,15 @@ app.get("/portfolio", (req, res) => {
 
 app.post("/confirm", async (req, res) => {
   const contact = req.body;
+console.log(contact)
+  const errors = [];
+
+  if (contact.fname.trim() === "") errors.push("First Name cannot be empty");
+  if (contact.lname.trim() === "") errors.push("Last name cannot be empty");
+  if (!options.includes(contact.metOption)) errors.push("Met option cannot be empty");
+  if (contact.mailingList && (contact.format !== "HTML" && contact.format !== "Text")) errors.push("Choose either HTML or Text as email format")
+  if (errors.length > 0) return res.render("contactpage", {errors, contact})
+
 
   const statement = `INSERT INTO contacts (first_name, last_name, job_title, company_name, linkedin_url, email, meet_option, meet_option_other, message, mailing_list, format) VALUES 
                     (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`

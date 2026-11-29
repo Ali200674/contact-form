@@ -19,6 +19,17 @@
       <div id="header">
         <h1>Contact Form</h1>
       </div>
+
+      <% if (errors.length > 0) { %>
+        <div class = "error-info">
+          <ul>
+            <% errors.forEach((error) => { %>
+              <li><%= error %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
       <form action="/confirm" id="form" method="POST">
         <div id="first-row" class="row">
           <div>
