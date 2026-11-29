@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv"
 import mysql2 from "mysql2"
+import session from "express-session"
 
 dotenv.config();
 
@@ -26,6 +27,21 @@ const PORT = 3002;
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'ejs')
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {maxAge: 1000 * 60 * 60}
+}))
+
+function requireLogin(req, res, next) {
+  if (req.session.loggedIn) {
+    next();
+  } else {
+    res.redirect("/login")
+  }
+}
+
 
 app.get("/", (req, res) => {
   res.render("home");
@@ -35,13 +51,17 @@ app.get("/contact-form", (req, res) => {
   res.render("contactpage", {errors: [], contact: {}});
 });
 
-app.get("/admin", async (req, res) => {
+app.get("/admin", requireLogin, async (req, res) => {
   const [list] = await pool.query("SELECT * FROM contacts");
   res.render("admin", {list})
 })
 
 app.get("/portfolio", (req, res) => {
   res.render("portfolio")
+})
+
+app.get("/login", (req, res) => {
+  res.render("login", {error: null})
 })
 
 app.post("/confirm", async (req, res) => {
@@ -79,6 +99,19 @@ console.log(contact)
 
   res.render("confirm", {contact});
 });
+
+app.post("/login", (req, res) => {
+  const userName = req.body.username;
+  const password = req.body.password;
+
+  if (userName === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+    req.session.loggedIn = true;
+
+    res.redirect("/admin")
+  } else {
+    res.render("login", {error: "Invalid username or password"});
+  }
+})
 
 
 app.listen(PORT, () => {
