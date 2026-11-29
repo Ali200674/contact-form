@@ -1,0 +1,48 @@
+body {
+    background-color: #f4f4f4;
+}
+
+#main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+
+    @media (max-width: 480px) {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+h1 {
+    text-align: center;
+}
+
+img {
+    width: 100%;
+}
+
+.project {
+    background-color: white;
+    padding: 1rem;
+    width: 80%;
+}
+
+.project:last-child {
+    grid-column: -1 / 1;
+    width: 50%;
+    margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+    h2 {
+        text-align: center;
+    }
+}
+
+@median (min-width: 480px) {
+    .project:last-child {
+       
+    }
+}

@@ -32,6 +32,14 @@ app.get("/contact-form", (req, res) => {
   res.render("contactpage");
 });
 
+app.get("/admin", async (req, res) => {
+  const [list] = await pool.query("SELECT * FROM contacts");
+  res.render("admin", {list})
+})
+
+app.get("/portfolio", (req, res) => {
+  res.render("portfolio")
+})
 
 app.post("/confirm", async (req, res) => {
   const contact = req.body;
@@ -60,10 +68,6 @@ app.post("/confirm", async (req, res) => {
   res.render("confirm", {contact});
 });
 
-app.get("/admin", async (req, res) => {
-  const [list] = await pool.query("SELECT * FROM contacts");
-  res.render("admin", {list})
-})
 
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
